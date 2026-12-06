@@ -1,0 +1,16 @@
+# compilados pelo IntelliJ
+out/
+*.class
+
+# O .jar da pasta dist/ vai para o repositório (o professor pede o executável).
+# Os dois banco.properties vão com a senha EM BRANCO. Na sua máquina, a senha preenchida
+# não é enviada: o git foi configurado com "git update-index --skip-worktree" nesses arquivos.
+
+# configurações pessoais do IntelliJ (cada um tem a sua)
+.idea/workspace.xml
+.idea/usage.statistics.xml
+.idea/shelf/
+
+# projeto do IntelliJ aberto por engano na pasta src (o projeto certo é a pasta de fora)
+src/.idea/
+src/*.iml
