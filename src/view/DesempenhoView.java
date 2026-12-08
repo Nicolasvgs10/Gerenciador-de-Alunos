@@ -41,6 +41,8 @@ public class DesempenhoView extends Pagina {
         tabela.setPreferredScrollableViewportSize(new Dimension(300, 120));
         tabela.setLarguras(100, 140, 260);
         tabela.setMensagemVazia("Nenhuma observação registrada");
+        tabela.setToolTipText("Dois cliques para ver a observação completa");
+        tabela.addDuploCliqueListener(e -> mostrarObservacaoSelecionada());
 
         Cartao cartaoObs = new Cartao("Observações", "Ficam guardadas no histórico da turma");
         JPanel form = Tema.pilha(10, Tema.campo("Aluno", comboAluno), Tema.campo("Observação", areaObs), btnRegistrar);
@@ -93,6 +95,24 @@ public class DesempenhoView extends Pagina {
 
     public void adicionarObservacao(String data, String sobre, String texto) {
         modelo.addRow(new Object[]{data, sobre, texto});
+    }
+
+    /**
+     * Dois cliques numa observação: mostra o texto completo (na tabela ele aparece cortado).
+     * Só exibe o que já está na linha da tabela, então não passa pelo Controller.
+     */
+    private void mostrarObservacaoSelecionada() {
+        int l = tabela.getSelectedRow();
+        if (l < 0) return;
+        int linha = tabela.convertRowIndexToModel(l);
+        String data = String.valueOf(modelo.getValueAt(linha, 0));
+        String aluno = String.valueOf(modelo.getValueAt(linha, 1));
+        String texto = String.valueOf(modelo.getValueAt(linha, 2));
+
+        mostrarJanela("Observação",
+                linhaEtiquetas(new Etiqueta(aluno, Tema.corDaEtiqueta(aluno)),
+                               Tema.dica("Registrada em " + data)),
+                blocoTexto(texto, 400));
     }
 
     public void limparObservacao() {

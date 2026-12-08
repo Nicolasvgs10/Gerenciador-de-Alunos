@@ -163,26 +163,6 @@ public class AtividadeView extends Pagina {
     public void mostrarDetalhes(String titulo, String tipo, String situacao, String disciplina,
                                 String turmas, String aplicacao, String prazo, String valor,
                                 String criterios, int notasLancadas, int totalAlunos, String descricao) {
-        JDialog janela = new JDialog(SwingUtilities.getWindowAncestor(this), titulo,
-                Dialog.ModalityType.APPLICATION_MODAL);
-
-        // ---- topo: título + etiquetas
-        JLabel lblTitulo = new JLabel(titulo);
-        lblTitulo.setFont(Tema.fonte(Font.BOLD, 20));
-        lblTitulo.setForeground(Tema.TEXTO);
-
-        JPanel etiquetas = new JPanel();
-        etiquetas.setLayout(new BoxLayout(etiquetas, BoxLayout.X_AXIS));
-        etiquetas.setOpaque(false);
-        etiquetas.add(new Etiqueta(tipo, Tema.corDaEtiqueta(tipo)));
-        etiquetas.add(Box.createHorizontalStrut(8));
-        etiquetas.add(new Etiqueta(situacao, Tema.corDaEtiqueta(situacao)));
-
-        JPanel topo = Tema.pilha(10, lblTitulo, etiquetas);
-        topo.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(0, 0, 1, 0, Tema.BORDA),
-                BorderFactory.createEmptyBorder(0, 0, 16, 0)));
-
         // ---- dados em duas colunas
         Color corNotas = notasLancadas == 0 ? Tema.CINZA
                 : notasLancadas >= totalAlunos ? Tema.SUCESSO : Tema.AVISO;
@@ -200,38 +180,10 @@ public class AtividadeView extends Pagina {
         grade.add(Tema.campo("Critérios", valorDetalhe(criterios)));
         grade.add(Tema.campo("Notas lançadas", caixaNotas));
 
-        // ---- descrição num bloco cinza claro
-        JLabel lblDescricao = new JLabel("<html><div style='width:400px'>"
-                + html(descricao).replace("\n", "<br>") + "</div></html>");
-        lblDescricao.setFont(Tema.NORMAL);
-        lblDescricao.setForeground(Tema.TEXTO);
-        JPanel blocoDescricao = new JPanel(new BorderLayout());
-        blocoDescricao.setBackground(Tema.FUNDO);
-        blocoDescricao.setBorder(BorderFactory.createEmptyBorder(12, 14, 12, 14));
-        blocoDescricao.add(lblDescricao);
-
-        // ---- rodapé
-        Botao btnFechar = new Botao("Fechar", Botao.Estilo.PRIMARIO);
-        btnFechar.addActionListener(e -> janela.dispose());
-        JPanel rodape = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
-        rodape.setOpaque(false);
-        rodape.setBorder(BorderFactory.createEmptyBorder(20, 0, 0, 0));
-        rodape.add(btnFechar);
-
-        JPanel conteudo = new JPanel(new BorderLayout());
-        conteudo.setBackground(Tema.CARTAO);
-        conteudo.setBorder(BorderFactory.createEmptyBorder(24, 28, 20, 28));
-        conteudo.add(Tema.pilha(18, topo, grade, Tema.campo("Descrição", blocoDescricao)), BorderLayout.CENTER);
-        conteudo.add(rodape, BorderLayout.SOUTH);
-
-        janela.setContentPane(conteudo);
-        janela.getRootPane().setDefaultButton(btnFechar);   // Enter fecha
-        janela.getRootPane().registerKeyboardAction(e -> janela.dispose(),   // Esc fecha
-                KeyStroke.getKeyStroke("ESCAPE"), JComponent.WHEN_IN_FOCUSED_WINDOW);
-        janela.setResizable(false);
-        janela.pack();
-        janela.setLocationRelativeTo(this);
-        janela.setVisible(true);
+        mostrarJanela(titulo,
+                linhaEtiquetas(new Etiqueta(tipo, Tema.corDaEtiqueta(tipo)),
+                               new Etiqueta(situacao, Tema.corDaEtiqueta(situacao))),
+                Tema.pilha(18, grade, Tema.campo("Descrição", blocoTexto(descricao, 400))));
     }
 
     /** Valor de um campo dos detalhes (quebra a linha se for comprido). */
@@ -240,12 +192,6 @@ public class AtividadeView extends Pagina {
         l.setFont(Tema.NORMAL);
         l.setForeground(Tema.TEXTO);
         return l;
-    }
-
-    /** Evita que um "<" digitado pelo usuário quebre o HTML do JLabel. */
-    private static String html(String texto) {
-        if (texto == null || texto.isBlank()) return "—";
-        return texto.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
     }
 
     /**
