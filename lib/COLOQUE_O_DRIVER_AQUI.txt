@@ -1,8 +1,0 @@
-Coloque nesta pasta o driver do MySQL: mysql-connector-j-X.X.X.jar
-
-Onde baixar: https://dev.mysql.com/downloads/connector/j/
-  -> em "Select Operating System" escolha "Platform Independent"
-  -> baixe o ZIP, abra e copie só o arquivo mysql-connector-j-X.X.X.jar para cá.
-
-O IntelliJ e o VS Code já estão configurados para usar qualquer .jar desta pasta.
-Sem o driver, o sistema abre normalmente, mas só na memória (os dados somem ao fechar).
