@@ -183,7 +183,7 @@ cada tela abrir sempre com os dados mais recentes.
 | atualizar | `carregarDisciplinas(List<Opcao>)` · `carregarTurmas(List<Opcao>)`: **só as turmas da disciplina escolhida** |
 | | `setNomeDisciplina(nome)` · `limparTabela()` · `adicionarAtividade(id, titulo, tipo, prazo, valor, notas, situacao)` |
 | | exemplo: `adicionarAtividade(3, "Trabalho", "Trabalho", "26/11/2026", "5", "0/7", "Aberta")` |
-| | `setSubtituloTabela(txt)` · `mostrarDetalhes(titulo, html)` · `limparFormulario()` |
+| | `setSubtituloTabela(txt)` · `mostrarDetalhes(titulo, tipo, situacao, disciplina, turmas, aplicacao, prazo, valor, criterios, notasLancadas, totalAlunos, descricao)` · `limparFormulario()` |
 | | `carregarTipos(List<String>)`: o Controller manda os tipos do enum `TipoAtividade` (Prova, Seminário, Exercício, Trabalho, como no diagrama de classes) |
 | critérios | `getCriteriosDescricoes()` *(List<String>)* · `getCriteriosPontos()` *(List<String>, pode ter vírgula)*: listas vazias = **nota única** |
 | | ao editar, depois de `editarAtividade(...)`: `setCriterios(descricoes, pontos)` (listas vazias se for nota única) |

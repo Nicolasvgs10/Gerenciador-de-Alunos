@@ -185,6 +185,17 @@ public class AtividadeController extends ControllerBase {
 
     private void detalhes() {
         Atividade at = prof().buscarAtividade(view.getIdAtividadeSelecionada());
-        if (at != null) view.mostrarDetalhes(at.getTitulo(), at.consultarAtividade());
+        if (at == null) return;
+        StringBuilder turmas = new StringBuilder();
+        for (Turma t : at.getTurmas()) {
+            if (turmas.length() > 0) turmas.append(", ");
+            turmas.append(t.getNome());
+        }
+        view.mostrarDetalhes(at.getTitulo(), at.getTipoAtvd().toString(),
+                at.isEncerrada() ? "Encerrada" : "Aberta",
+                at.getDisciplina().getNomeDisciplina(), turmas.toString(),
+                Formato.data(at.getDataAplicacao()), Formato.data(at.getPrazo()),
+                Formato.numero(at.getValorAtvd()) + " pontos", at.textoCriterios(),
+                at.contarNotas(null), at.getAlunos(null).size(), at.getDescricaoAtvd());
     }
 }
